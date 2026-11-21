@@ -8,7 +8,7 @@
   <meta name="description" content="Двухдневный онлайн-интенсив Айнур Ахметовой о женской самореализации. 1–2 декабря, участие бесплатное.">
   <title>Женская самореализация — интенсив Айнур Ахметовой</title>
   <link rel="stylesheet" href="style.css">
-  <script src="registration.js" defer></script>
+  <script src="registration-live.js" defer></script>
   <script src="reviews.js" defer></script>
 </head>
 <body>
@@ -155,15 +155,16 @@
           </ul>
           <p>Выделите два вечера, чтобы остановиться, услышать себя и исследовать свою ситуацию вместе с Айнур</p>
         </div>
-        <form class="form" id="registration-form" aria-labelledby="form-title" autocomplete="off">
+        <form class="form" id="registration-form" method="post" aria-labelledby="form-title" autocomplete="off" data-registration-endpoint="https://ainur-registration.e-maerovich.workers.dev/register">
           <h3 id="form-title">Регистрация</h3>
           <p class="form-meta">Бесплатно · 1–2 декабря</p>
           <label for="name">Ваше имя</label>
           <input id="name" type="text" placeholder="Например, Айгуль" required minlength="2" maxlength="80">
           <label for="phone">Номер телефона</label>
           <input id="phone" type="tel" inputmode="tel" placeholder="+7 700 000 00 00" required maxlength="26" aria-describedby="form-note">
+          <input type="text" name="company" tabindex="-1" autocomplete="off" hidden>
           <button class="button" type="submit">Зарегистрироваться и перейти в Telegram</button>
-          <p id="form-note" class="form-note">Демо регистрации. Введённые данные остаются на этой странице и не сохраняются</p>
+          <p id="form-note" class="form-note">Имя и номер телефона нужны для регистрации на интенсив</p>
           <p class="form-flow">После нажатия кнопки откроется Telegram-бот, он поможет вступить в закрытый канал интенсива, где будут эфиры, материалы и напоминания</p>
           <p id="form-status" class="form-status" role="status" tabindex="-1" hidden></p>
         </form>
