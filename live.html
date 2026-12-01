@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f3ec">
+  <title>Вход в эфир — Женская самореализация</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .live-session { border-block: 1px solid #dac6be; background: #f0dfdc; text-align: center; }
+    .live-time { margin-top: 12px; color: var(--muted); }
+    .live-countdown { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 16px); max-width: 440px; margin: 26px auto 24px; }
+    .live-countdown[hidden] { display: none; }
+    .live-countdown div { display: grid; justify-items: center; gap: 6px; padding: 14px 4px; border: 1px solid #dac6be; border-radius: 5px; background: var(--white); }
+    .live-countdown strong { color: var(--wine); font-size: clamp(28px, 6vw, 52px); font-variant-numeric: tabular-nums; line-height: 1.05; }
+    .live-countdown span { color: var(--muted); font-size: .875rem; }
+    .live-actions { display: flex; justify-content: center; margin-top: 24px; }
+    .live-actions .button { order: 0; }
+    .live-footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#main" class="wordmark">Айнур Ахметова</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Женская<br>самореализация</h1>
+          <p class="intro">Как понять, чего вы хотите, и решиться на перемены, которые давно откладываете</p>
+        </div>
+        <figure class="hero-image">
+          <div class="hero-photo-frame">
+            <img src="assets/ainur-hero-1230.webp" srcset="assets/ainur-hero-600.webp 600w, assets/ainur-hero-1230.webp 1230w" sizes="(max-width: 740px) 85vw, 43vw" alt="Айнур Ахметова улыбается, в бордовом жакете" width="1230" height="2183" fetchpriority="high">
+          </div>
+          <figcaption><span>Айнур Ахметова</span><span>Коуч PCC ICF</span></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="section live-session" aria-labelledby="live-title">
+      <div class="wrap">
+        <h2 id="live-title">До начала эфира</h2>
+        <p class="live-time"><time id="live-start" datetime="2026-12-01T20:00:00+05:00">1 декабря в 20:00 по времени Казахстана</time></p>
+        <div class="live-countdown" id="live-countdown" role="timer" aria-label="Время до начала эфира" hidden>
+          <div><strong id="hours">00</strong><span>Часы</span></div>
+          <div><strong id="minutes">00</strong><span>Минуты</span></div>
+          <div><strong id="seconds">00</strong><span>Секунды</span></div>
+        </div>
+        <div class="hero-actions live-actions">
+          <a class="button" href="https://us06web.zoom.us/j/84626510135?pwd=Dbbeklao41N1bxxgIS4S20GbYg25QC.1" referrerpolicy="no-referrer">Подключиться к эфиру</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="#main">Айнур Ахметова</a>
+      <span>Онлайн-интенсив «Женская самореализация»</span>
+      <div class="live-footer-links">
+        <a href="https://www.instagram.com/ainur_akhmetovaa/" rel="noopener noreferrer" target="_blank">Instagram <span aria-hidden="true">↗</span></a>
+        <a href="https://ainurakhmetova.kz/politica">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const start = Date.parse(document.querySelector('#live-start').dateTime);
+    const countdown = document.querySelector('#live-countdown');
+    const title = document.querySelector('#live-title');
+    const hours = document.querySelector('#hours');
+    const minutes = document.querySelector('#minutes');
+    const seconds = document.querySelector('#seconds');
+
+    function updateCountdown() {
+      const remaining = Math.max(0, Math.ceil((start - Date.now()) / 1000));
+      hours.textContent = String(Math.floor(remaining / 3600)).padStart(2, '0');
+      minutes.textContent = String(Math.floor(remaining / 60) % 60).padStart(2, '0');
+      seconds.textContent = String(remaining % 60).padStart(2, '0');
+      countdown.hidden = false;
+
+      if (remaining > 0) {
+        setTimeout(updateCountdown, Math.min(1000, Math.max(1, start - Date.now())));
+      } else {
+        title.textContent = 'Подключайтесь к эфиру';
+      }
+    }
+
+    updateCountdown();
+  </script>
+</body>
+</html>
