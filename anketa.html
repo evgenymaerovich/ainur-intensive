@@ -49,22 +49,23 @@
           <li>короткий индивидуальный разбор вашей ситуации от Айнур Ахметовой</li>
         </ul>
       </section>
-      <form class="form application-form" method="post" aria-label="Вопросы анкеты" aria-describedby="preview-note">
+      <form class="form application-form" method="post" aria-label="Вопросы анкеты" aria-describedby="form-note">
         <label for="name">Ваше имя</label>
-        <input id="name" name="name" type="text" autocomplete="name" required>
+        <input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
         <label for="phone">Ваш номер телефона</label>
-        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="26" required>
         <label for="request">С каким запросом вы идете в практикум? Какой результат хотите получить по итогам участия?</label>
-        <textarea id="request" name="request" rows="4" required></textarea>
+        <textarea id="request" name="request" rows="4" maxlength="2400" required></textarea>
         <fieldset>
           <legend>Готовность стать участницей практикума</legend>
           <label class="choice"><input type="radio" name="readiness" value="Готова" required> Готова</label>
           <label class="choice"><input type="radio" name="readiness" value="Нужно больше информации"> Нужно больше информации</label>
           <label class="choice"><input type="radio" name="readiness" value="Не готова"> Не готова</label>
         </fieldset>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" hidden>
         <button type="submit" class="button" disabled>Отправить анкету</button>
-        <p class="form-note" id="preview-note">Предпросмотр анкеты. Данные не отправляются</p>
-        <p class="form-status" role="status" hidden>Пробное заполнение завершено. Ответы не отправлены</p>
+        <p class="form-note" id="form-note">Ответы нужны для предзаписи и связи с вами</p>
+        <p class="form-status" role="status" hidden></p>
       </form>
     </div>
   </main>
@@ -81,13 +82,72 @@
   <script>
     const form = document.querySelector('.application-form');
     const status = form.querySelector('[role="status"]');
+    const button = form.querySelector('button');
+    const contactFields = form.querySelectorAll('input, textarea');
+    let pending;
 
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
+    function normalizedPhone(input) {
+      if (!/^\+?[\d\s()-]+$/.test(input)) return '';
+      const digits = input.replace(/\D/g, '');
+      if (!input.startsWith('+') && digits.length === 10) return '+7' + digits;
+      if (!input.startsWith('+') && /^8\d{10}$/.test(digits)) return '+7' + digits.slice(1);
+      return /^[1-9]\d{9,14}$/.test(digits) ? '+' + digits : '';
+    }
+
+    function showStatus(message) {
+      status.textContent = message;
       status.hidden = false;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+
+      const name = form.elements.name.value.trim().replace(/\s+/g, ' ');
+      const phone = normalizedPhone(form.elements.phone.value.trim());
+      const answer = form.elements.request.value.trim();
+      const invalidField = !/^[\p{L}][\p{L}\p{M} .’'-]{1,79}$/u.test(name) ? ['name', 'Проверьте, пожалуйста, имя']
+        : !phone ? ['phone', 'Введите полный номер телефона, например +7 700 000 00 00']
+        : !answer ? ['request', 'Напишите, какой результат вы хотите получить']
+        : null;
+      if (invalidField) {
+        const [field, message] = invalidField;
+        form.elements[field].setCustomValidity(message);
+        form.elements[field].reportValidity();
+        return;
+      }
+
+      const fields = new URLSearchParams({
+        name, phone, answer, readiness: form.elements.readiness.value, company: form.elements.company.value
+      });
+      const key = fields.toString();
+      if (pending?.key !== key) pending = { key, id: crypto.randomUUID() };
+      fields.set('request_id', pending.id);
+      button.disabled = true;
+      for (const field of contactFields) field.disabled = true;
+      showStatus('Отправляем анкету…');
+
+      try {
+        const response = await fetch('https://ainur-registration.e-maerovich.workers.dev/anketa', {
+          method: 'POST', body: fields, credentials: 'omit', signal: AbortSignal.timeout(30000)
+        });
+        if (response.status === 409) pending = undefined;
+        if (!response.ok || (await response.json()).ok !== true) throw new Error('Application not saved');
+        pending = undefined;
+        form.reset();
+        showStatus('Спасибо! Ваша анкета отправлена');
+      } catch {
+        showStatus('Не удалось подтвердить отправку. Ответы остались в анкете. Попробуйте ещё раз');
+      } finally {
+        for (const field of contactFields) field.disabled = false;
+        button.disabled = false;
+      }
     });
-    form.addEventListener('input', () => { status.hidden = true; });
-    form.querySelector('button').disabled = false;
+    form.addEventListener('input', event => {
+      event.target.setCustomValidity('');
+      status.hidden = true;
+    });
+    button.disabled = false;
   </script>
 </body>
 </html>
