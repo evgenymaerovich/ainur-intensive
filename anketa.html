@@ -10,13 +10,15 @@
   <style>
     .application { padding-block: clamp(36px, 6vw, 80px); }
     .application h1 { max-width: 24ch; font-size: clamp(31px, 5vw, 65px); line-height: 1.1; letter-spacing: -.055em; }
-    .application-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(26px, 5vw, 72px); margin-top: clamp(28px, 5vw, 56px); }
+    .application-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 5vw, 72px); margin-top: clamp(28px, 5vw, 56px); }
     .benefits { padding: clamp(20px, 3vw, 36px); background: var(--blush); border-inline-start: 4px solid #9a6572; border-radius: 4px; }
     .benefits h2 { font-size: clamp(23px, 2.7vw, 36px); letter-spacing: -.04em; line-height: 1.15; color: var(--wine); }
     .benefits ul { padding-inline-start: 1.25em; margin: 19px 0 0; }
     .benefits li + li { margin-top: 10px; }
     .benefits li::marker { color: var(--wine); }
     .application-form { border: 1px solid var(--line); }
+    .application-confirmation { padding: clamp(28px, 6vw, 66px) 16px; text-align: center; color: var(--wine); }
+    .application-confirmation h2 { font-size: clamp(30px, 5vw, 56px); line-height: 1.1; font-weight: 600; }
     .application-form label, .application-form legend { font-size: 16px; font-weight: 600; }
     .application-form textarea { display: block; width: 100%; min-height: 126px; padding: 11px 13px; resize: vertical; border: 1px solid #bfa9a0; border-radius: 4px; background: #fffdf9; color: var(--ink); font: 16px/1.5 var(--font); }
     .application-form textarea:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
@@ -26,8 +28,10 @@
     .application-form input[type="radio"] { width: 18px; height: 18px; min-height: 0; flex: 0 0 18px; margin: 0; accent-color: var(--wine); }
     .application-footer { border-top: 1px solid var(--line); }
     .application-footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
-    @media (max-width: 820px) {
-      .application-grid { grid-template-columns: 1fr; }
+    @media (min-width: 821px) {
+      .application-grid, .application h1 { width: min(100%, 760px); margin-inline: auto; }
+      .application h1 { max-width: none; }
+      .application-grid { gap: 32px; }
     }
   </style>
 </head>
@@ -67,6 +71,9 @@
         <p class="form-note" id="form-note">Ответы нужны для предзаписи и связи с вами</p>
         <p class="form-status" role="status" hidden></p>
       </form>
+      <section class="application-confirmation" aria-labelledby="confirmation-title" hidden>
+        <h2 id="confirmation-title" tabindex="-1">Спасибо! Ваша анкета отправлена</h2>
+      </section>
     </div>
   </main>
   <footer class="footer application-footer">
@@ -84,6 +91,7 @@
     const status = form.querySelector('[role="status"]');
     const button = form.querySelector('button');
     const contactFields = form.querySelectorAll('input, textarea');
+    const confirmation = document.querySelector('.application-confirmation');
     let pending;
 
     function normalizedPhone(input) {
@@ -97,6 +105,13 @@
     function showStatus(message) {
       status.textContent = message;
       status.hidden = false;
+    }
+
+    function showConfirmation() {
+      form.reset();
+      form.hidden = true;
+      confirmation.hidden = false;
+      confirmation.querySelector('h2').focus();
     }
 
     form.addEventListener('submit', async (event) => {
@@ -134,8 +149,13 @@
         if (response.status === 409) pending = undefined;
         if (!response.ok || (await response.json()).ok !== true) throw new Error('Application not saved');
         pending = undefined;
-        form.reset();
-        showStatus('Спасибо! Ваша анкета отправлена');
+        showConfirmation();
+        try {
+          history.replaceState({ ...history.state, applicationSent: true }, '');
+          location.reload();
+        } catch {
+          // The confirmation is already visible if the browser disallows reloading.
+        }
       } catch {
         showStatus('Не удалось подтвердить отправку. Ответы остались в анкете. Попробуйте ещё раз');
       } finally {
@@ -147,7 +167,8 @@
       event.target.setCustomValidity('');
       status.hidden = true;
     });
-    button.disabled = false;
+    if (history.state?.applicationSent) showConfirmation();
+    else button.disabled = false;
   </script>
 </body>
 </html>
