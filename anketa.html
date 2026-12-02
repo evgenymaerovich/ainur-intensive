@@ -19,6 +19,8 @@
     .application-form { border: 1px solid var(--line); }
     .application-confirmation { padding: clamp(28px, 6vw, 66px) 16px; text-align: center; color: var(--wine); }
     .application-confirmation h2 { font-size: clamp(30px, 5vw, 56px); line-height: 1.1; font-weight: 600; }
+    .application-confirmation h2:focus { outline: none; }
+    .application-confirmation .button { margin-top: 24px; }
     .application-form label, .application-form legend { font-size: 16px; font-weight: 600; }
     .application-form textarea { display: block; width: 100%; min-height: 126px; padding: 11px 13px; resize: vertical; border: 1px solid #bfa9a0; border-radius: 4px; background: #fffdf9; color: var(--ink); font: 16px/1.5 var(--font); }
     .application-form textarea:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
@@ -73,6 +75,7 @@
       </form>
       <section class="application-confirmation" aria-labelledby="confirmation-title" hidden>
         <h2 id="confirmation-title" tabindex="-1">Спасибо! Ваша анкета отправлена</h2>
+        <button type="button" class="button">Отправить еще раз</button>
       </section>
     </div>
   </main>
@@ -113,6 +116,15 @@
       confirmation.hidden = false;
       confirmation.querySelector('h2').focus();
     }
+
+    confirmation.querySelector('button').addEventListener('click', () => {
+      history.replaceState({ ...history.state, applicationSent: false }, '');
+      confirmation.hidden = true;
+      status.hidden = true;
+      form.hidden = false;
+      button.disabled = false;
+      form.elements.name.focus();
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
