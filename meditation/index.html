@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8f3ec">
+  <title>Практика нейромедитации — Айнур Ахметова</title>
+  <style>
+    @font-face {
+      font-family: Montserrat;
+      src: url('../assets/montserrat.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root {
+      --paper: #f8f3ec;
+      --white: #fffcf7;
+      --ink: #2b1d20;
+      --muted: #655352;
+      --wine: #662d3e;
+      --line: #d9c8be;
+      --blush: #f0e1de;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Montserrat, Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+    .wrap { width: min(1240px, calc(100% - 112px)); margin-inline: auto; }
+    .skip { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 8px 14px; background: var(--white); transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar .wrap, .footer .wrap { display: flex; align-items: center; min-height: 72px; }
+    .wordmark { color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -.04em; }
+    main { padding-block: clamp(32px, 5vw, 68px) clamp(40px, 7vw, 84px); }
+    h1 { margin: 0; text-align: center; font-size: clamp(30px, 5.5vw, 74px); font-weight: 600; line-height: 1.05; letter-spacing: -.06em; }
+    .video {
+      width: min(100%, 940px);
+      aspect-ratio: 16 / 9;
+      margin: clamp(24px, 4vw, 40px) auto 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+    }
+    .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .video-placeholder { display: grid; place-items: center; height: 100%; padding: 20px; text-align: center; color: var(--muted); }
+    .video-placeholder p { margin: 0; }
+    .details { width: min(100%, 760px); margin: clamp(28px, 4vw, 48px) auto 0; }
+    .details h2 { margin: 0 0 20px; color: var(--wine); font-size: clamp(21px, 2.4vw, 27px); font-weight: 650; line-height: 1.3; }
+    .steps { list-style: none; margin: 0; padding: 0; }
+    .steps > li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); gap: 8px; }
+    .steps > li + li { margin-top: 20px; }
+    .steps p { margin: 0; }
+    .steps p + p { margin-top: 6px; }
+    .steps ul { margin: 4px 0 0; padding-inline-start: 1.25em; }
+    .steps ul li::marker { color: var(--wine); }
+    .preparation { margin: clamp(24px, 3vw, 34px) 0; padding: 18px 22px; background: var(--blush); border-inline-start: 4px solid #9a6572; border-radius: 4px; }
+    .schedule { display: grid; gap: 8px; margin: 0; }
+    .schedule div { display: grid; grid-template-columns: minmax(95px, 120px) minmax(0, 1fr); gap: 10px; }
+    .schedule dt { font-weight: 700; color: var(--wine); }
+    .schedule dd { margin: 0; }
+    .headphones { margin: 22px 0 0; color: var(--muted); }
+    .lesson-actions { margin-top: clamp(30px, 5vw, 48px); padding-top: clamp(24px, 4vw, 36px); border-top: 1px solid var(--line); text-align: center; }
+    .lesson-actions p { margin: 0 auto 18px; font-weight: 600; font-size: clamp(17px, 2vw, 21px); }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; max-width: 100%; padding: 12px clamp(32px, 6vw, 64px); border-radius: 5px; background: var(--wine); color: var(--white); font: 600 17px/1.35 Montserrat, Arial, sans-serif; text-align: center; }
+    .button:hover { background: #502231; }
+    .footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .footer .wrap { min-height: 94px; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding-block: 18px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-width: 740px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar .wrap { min-height: 62px; }
+      .footer .wrap > span { order: 1; width: 100%; }
+      body { font-size: 16px; }
+      .preparation { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="topbar">
+    <div class="wrap"><a href="#main" class="wordmark">Айнур Ахметова</a></div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>Практика нейромедитации</h1>
+    <div class="video">
+      <div class="video-placeholder"><p>Видео скоро будет доступно</p></div>
+    </div>
+    <section class="details" aria-labelledby="preparation-title">
+      <h2 id="preparation-title">Перед выполнением нейромедитации нужно</h2>
+      <ol class="steps">
+        <li>
+          <span aria-hidden="true">1️⃣</span>
+          <div>
+            <p><strong>Сформулировать свое «Хочу»</strong> — чего вы хотите</p>
+            <p>Если желание пока неясно, тогда сформулируйте «Я хочу лучше понять, чего мне не хватает в…»</p>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">2️⃣</span>
+          <div>
+            <p><strong>Понять, что вас останавливает от реализации своего желания</strong></p>
+            <p>Например:</p>
+            <ul>
+              <li>страх осуждения</li>
+              <li>страх провала</li>
+              <li>страх одиночества</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+      <p class="preparation">Подготовьте бумагу и маркер, обеспечьте себе уединенное пространство <strong>на 40 минут</strong></p>
+      <h2>Практика включает 3 части</h2>
+      <dl class="schedule">
+        <div><dt>15 минут</dt><dd>— медитация</dd></div>
+        <div><dt>20 минут</dt><dd>— нейрографика</dd></div>
+        <div><dt>5 минут</dt><dd>— медитация</dd></div>
+      </dl>
+      <p class="headphones"><em>Рекомендую надеть наушники, чтобы максимально прожить этот опыт</em></p>
+      <div class="lesson-actions">
+        <p>Анкета предзаписи в практикум «Новая Я» по кнопке ниже👇</p>
+        <a class="button" href="../anketa.html">Заполнить анкету</a>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <a class="wordmark" href="#main">Айнур Ахметова</a>
+      <span>Практика нейромедитации</span>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/ainur_akhmetovaa/" rel="noopener noreferrer" target="_blank">Instagram</a>
+        <a href="https://ainurakhmetova.kz/politica">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
